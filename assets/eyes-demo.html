@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bangboo Test</title>
+<style>
+  :root { --green: #B4D63C; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 28px; background: #2b2b2f; color: #cfd2d6;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  .face {
+    width: 320px; height: 260px; border-radius: 40px;
+    background: #1c1c20; border: 3px solid #3a3a40;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .eyes { stroke: var(--green); stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+  .name { font-size: 20px; font-weight: 500; letter-spacing: .5px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; max-width: 380px; justify-content: center; }
+  button {
+    padding: 8px 14px; border-radius: 10px; border: 1px solid #4a4a52;
+    background: #2f2f35; color: #d5d8dc; font-size: 14px; cursor: pointer;
+  }
+  button:hover { border-color: var(--green); color: var(--green); }
+  button.active { background: var(--green); color: #1c1c20; border-color: var(--green); }
+</style>
+</head>
+<body>
+  <div class="name" id="name">Default</div>
+  <div class="face">
+    <svg width="320" height="220" viewBox="0 0 400 220">
+      <g class="eyes" id="eyes"></g>
+    </svg>
+  </div>
+  <div class="btns" id="btns"></div>
+
+<script>
+  const L = 140, R = 260, cy = 110, r = 28;
+  const expr = {
+    Default:  `<circle cx="${L}" cy="${cy}" r="${r}"/><circle cx="${R}" cy="${cy}" r="${r}"/>`,
+    Senang:   `<path d="M${L-r} ${cy} A${r} ${r} 0 0 1 ${L+r} ${cy}"/><path d="M${R-r} ${cy} A${r} ${r} 0 0 1 ${R+r} ${cy}"/>`,
+    Ceria:    `<path d="M${L-r} ${cy} A${r} ${r} 0 0 0 ${L+r} ${cy}"/><path d="M${R-r} ${cy} A${r} ${r} 0 0 0 ${R+r} ${cy}"/>`,
+    Memelas:  `<path d="M${L-r} ${cy} A${r} ${r} 0 0 0 ${L+r} ${cy}" transform="rotate(-30 ${L} ${cy})"/><path d="M${R-r} ${cy} A${r} ${r} 0 0 0 ${R+r} ${cy}" transform="rotate(30 ${R} ${cy})"/>`,
+    Jahil:    `<path d="M${L-r} ${cy} A${r} ${r} 0 0 0 ${L+r} ${cy}" transform="rotate(30 ${L} ${cy})"/><path d="M${R-r} ${cy} A${r} ${r} 0 0 0 ${R+r} ${cy}" transform="rotate(-30 ${R} ${cy})"/>`,
+    Excited:  `<polyline points="${L-16},${cy-22} ${L+18},${cy} ${L-16},${cy+22}"/><polyline points="${R+16},${cy-22} ${R-18},${cy} ${R+16},${cy+22}"/>`,
+    Datar:    `<line x1="${L-24}" y1="${cy}" x2="${L+24}" y2="${cy}"/><line x1="${R-24}" y1="${cy}" x2="${R+24}" y2="${cy}"/>`,
+    Wink:     `<circle cx="${L}" cy="${cy}" r="${r}"/><polyline points="${R+16},${cy-22} ${R-18},${cy} ${R+16},${cy+22}"/>`
+  };
+  const blink = `<line x1="${L-24}" y1="${cy}" x2="${L+24}" y2="${cy}"/><line x1="${R-24}" y1="${cy}" x2="${R+24}" y2="${cy}"/>`;
+
+  const eyes = document.getElementById('eyes');
+  const nameEl = document.getElementById('name');
+  const btns = document.getElementById('btns');
+  let current = 'Default';
+
+  function setExpr(k) {
+    current = k;
+    eyes.innerHTML = expr[k];
+    nameEl.textContent = k;
+    [...btns.children].forEach(b => b.classList.toggle('active', b.textContent === k));
+  }
+
+  Object.keys(expr).forEach(k => {
+    const b = document.createElement('button');
+    b.textContent = k;
+    b.onclick = () => setExpr(k);
+    btns.appendChild(b);
+  });
+
+  setExpr('Default');
+
+  // auto-kedip
+  setInterval(() => {
+    if (['Excited','Datar','Wink'].includes(current)) return;
+    const keep = current;
+    eyes.innerHTML = blink;
+    setTimeout(() => { if (current === keep) eyes.innerHTML = expr[keep]; }, 130);
+  }, 3500);
+</script>
+</body>
+</html>

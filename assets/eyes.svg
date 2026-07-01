@@ -1,0 +1,41 @@
+<svg width="100%" viewBox="0 0 680 800" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>Bangboo eye expressions — full set</title>
+<desc>Eleven named Bangboo eye expressions in a grid.</desc>
+<style>
+  .s { fill: none; stroke: #B4D63C; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+  .lbl { fill: #8A8F98; font-family: system-ui, sans-serif; font-size: 22px; }
+</style>
+
+<!-- Row 1 -->
+<text class="lbl" x="130" y="58" text-anchor="middle">Default</text>
+<circle class="s" cx="90" cy="130" r="30"/><circle class="s" cx="170" cy="130" r="30"/>
+<text class="lbl" x="340" y="58" text-anchor="middle">Senang</text>
+<path class="s" d="M270 130 A30 30 0 0 1 330 130"/><path class="s" d="M350 130 A30 30 0 0 1 410 130"/>
+<text class="lbl" x="550" y="58" text-anchor="middle">Ceria</text>
+<path class="s" d="M480 130 A30 30 0 0 0 540 130"/><path class="s" d="M560 130 A30 30 0 0 0 620 130"/>
+
+<!-- Row 2 -->
+<text class="lbl" x="130" y="248" text-anchor="middle">Memelas</text>
+<path class="s" d="M60 320 A30 30 0 0 0 120 320" transform="rotate(-30 90 320)"/>
+<path class="s" d="M140 320 A30 30 0 0 0 200 320" transform="rotate(30 170 320)"/>
+<text class="lbl" x="340" y="248" text-anchor="middle">Jahil</text>
+<path class="s" d="M270 320 A30 30 0 0 0 330 320" transform="rotate(30 300 320)"/>
+<path class="s" d="M350 320 A30 30 0 0 0 410 320" transform="rotate(-30 380 320)"/>
+<text class="lbl" x="550" y="248" text-anchor="middle">Excited</text>
+<polyline class="s" points="495,298 527,320 495,342"/><polyline class="s" points="605,298 573,320 605,342"/>
+
+<!-- Row 3 -->
+<text class="lbl" x="130" y="438" text-anchor="middle">Datar</text>
+<line class="s" x1="66" y1="510" x2="114" y2="510"/><line class="s" x1="146" y1="510" x2="194" y2="510"/>
+<text class="lbl" x="340" y="438" text-anchor="middle">Wink</text>
+<circle class="s" cx="300" cy="510" r="30"/><polyline class="s" points="395,488 363,510 395,532"/>
+<text class="lbl" x="550" y="438" text-anchor="middle">Sedih</text>
+<line class="s" x1="490" y1="523" x2="530" y2="497"/><line class="s" x1="570" y1="497" x2="610" y2="523"/>
+
+<!-- Row 4 -->
+<text class="lbl" x="130" y="628" text-anchor="middle">Marah</text>
+<line class="s" x1="70" y1="687" x2="110" y2="713"/><line class="s" x1="150" y1="713" x2="190" y2="687"/>
+<text class="lbl" x="340" y="628" text-anchor="middle">Mati / KO</text>
+<line class="s" x1="285" y1="685" x2="315" y2="715"/><line class="s" x1="285" y1="715" x2="315" y2="685"/>
+<line class="s" x1="365" y1="685" x2="395" y2="715"/><line class="s" x1="365" y1="715" x2="395" y2="685"/>
+</svg>

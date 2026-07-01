@@ -1,0 +1,8 @@
+# Bangboo berjalan TANPA dependency (hanya butuh Python + tkinter bawaan).
+# Paket di bawah ini opsional, hanya untuk fitur ekstra:
+
+# Ganti ikon Dock jadi wajah bangboo saat runtime (macOS)
+pyobjc-framework-Cocoa
+
+# Regenerate assets/icon.png via scripts/make_icon.py
+Pillow
